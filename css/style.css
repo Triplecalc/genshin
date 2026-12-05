@@ -1,0 +1,204 @@
+:root {
+  --bg-canvas: #0E1117;
+  --bg-surface: #161B24;
+  --bg-elevated: #1E2532;
+  --bg-glass: rgba(20, 25, 35, 0.78);
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-gold: rgba(211, 188, 142, 0.35);
+  --text-primary: #ECEFF4;
+  --text-muted: #8B95A5;
+  --accent-gold: #D3BC8E;
+  --accent-resin: #5DA9E9;
+  --state-ok: #4ADE80;
+  --state-warn: #F59E0B;
+  --state-crit: #F43F5E;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-mono-num {
+  font-family: "JetBrains Mono", Consolas, "Courier New", monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle Teyvat starfield ambient glow */
+.app-bg {
+  background-color: var(--bg-canvas);
+  background-image:
+    radial-gradient(circle at 12% 10%, rgba(93, 169, 233, 0.07) 0%, transparent 40%),
+    radial-gradient(circle at 88% 8%, rgba(211, 188, 142, 0.06) 0%, transparent 38%),
+    radial-gradient(circle at 50% 100%, rgba(167, 118, 230, 0.05) 0%, transparent 45%);
+}
+
+.crm-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.crm-card-hover:hover {
+  border-color: var(--border-gold);
+}
+
+.crm-elevated {
+  background: var(--bg-elevated);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-radius: 14px;
+}
+
+.glass-panel {
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(211, 188, 142, 0.22);
+}
+
+.nav-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  border: 1px solid transparent;
+  transition: all 0.18s ease;
+  cursor: pointer;
+  background: transparent;
+}
+
+.nav-btn:hover {
+  color: var(--text-primary);
+  background: rgba(30, 37, 50, 0.65);
+}
+
+.nav-btn.active {
+  color: var(--accent-gold);
+  background: var(--bg-elevated);
+  border-color: rgba(211, 188, 142, 0.3);
+  box-shadow: 0 0 22px rgba(211, 188, 142, 0.11);
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, #DEC99D 0%, #C6AB74 100%);
+  color: #0E1117;
+  font-weight: 600;
+  border: none;
+  border-radius: 11px;
+  cursor: pointer;
+  transition: filter 0.15s ease, transform 0.1s ease;
+}
+
+.btn-gold:hover {
+  filter: brightness(1.08);
+}
+
+.btn-gold:active {
+  transform: scale(0.98);
+}
+
+.btn-ghost {
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn-ghost:hover {
+  border-color: var(--border-gold);
+  color: var(--accent-gold);
+}
+
+.btn-ghost:active {
+  transform: scale(0.97);
+}
+
+.crm-input {
+  background: var(--bg-canvas);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  color: var(--text-primary);
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-size: 0.85rem;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.crm-input:focus {
+  border-color: var(--accent-gold);
+}
+
+/* Progress tick marks on resin bar */
+.resin-ticks {
+  background-image: linear-gradient(
+    to right,
+    transparent 19.8%,
+    rgba(255, 255, 255, 0.18) 20%,
+    transparent 20.3%,
+    transparent 59.8%,
+    rgba(255, 255, 255, 0.18) 60%,
+    transparent 60.3%,
+    transparent 79.8%,
+    rgba(255, 255, 255, 0.22) 80%,
+    transparent 80.3%,
+    transparent 89.8%,
+    rgba(245, 158, 11, 0.4) 90%,
+    transparent 90.3%
+  );
+}
+
+/* Custom thin scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.13);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(211, 188, 142, 0.42);
+}
+
+/* Toast animations */
+@keyframes slideUpFade {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.toast-enter {
+  animation: slideUpFade 0.22s ease-out forwards;
+}
+
+/* Compact pop-out widget mode */
+body.popout-widget-mode {
+  overflow: hidden;
+  background: #0E1117;
+}
