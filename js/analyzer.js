@@ -213,12 +213,21 @@
     if (settings.enkaRelayMode === "auto" || settings.enkaRelayMode === "direct") {
       candidates.push({ label: "Direct Enka", url: `https://enka.network/api/uid/${cleanUid}/` });
     }
-    if (settings.enkaRelayMode === "auto" || settings.enkaRelayMode === "corsproxy") {
-      candidates.push({
-        label: "CORS Relay",
-        url: `https://corsproxy.io/?url=${encodeURIComponent(`https://enka.network/api/uid/${cleanUid}/`)}`,
-      });
-    }
+if (settings.enkaRelayMode === "auto" || settings.enkaRelayMode === "corsproxy") {
+  const target = `https://enka.network/api/uid/${cleanUid}/`;
+  candidates.push({
+    label: "AllOrigins",
+    url: `https://api.allorigins.win/raw?url=${encodeURIComponent(target)}`,
+  });
+  candidates.push({
+    label: "CORS.lol",
+    url: `https://api.cors.lol/?url=${encodeURIComponent(target)}`,
+  });
+  candidates.push({
+    label: "ThingProxy",
+    url: `https://thingproxy.freeboard.io/fetch/${target}`,
+  });
+}
 
     let lastErr = "Не удалось подключиться к Enka.Network.";
     let payload = null;
